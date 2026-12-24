@@ -1,5 +1,6 @@
 <script>
 	import OpenGraph from '#lib/OpenGraph.svelte';
+	import TokenControls from '#lib/TokenControls.svelte';
 	import Projects from '#lib/Projects.svelte';
 	import Contact from '#lib/Contact.svelte';
 	import links from '../data/contact-links.json';
@@ -31,17 +32,17 @@
 
 <OpenGraph {...openGraphData} />
 
-<div>
-	<h1>
-		I lead teams and build platforms that make digital products easier to design, develop, and
-		scale.
-	</h1>
-	<p>
-		Currently, I’m a Team Manager and UX Engineer at <a href="https://www.mendix.com">Mendix</a>,
-		working on design systems and platform UI across the developer portal. With a background in
-		product design and front-end development, I combine strategic leadership with hands-on
-		experience.
-	</p>
+<div class="hero">
+	<div>
+		<h1>I build the systems other teams build with.</h1>
+		<p>
+			Currently, I’m a Team Manager and UX Engineer at <a href="https://www.mendix.com">Mendix</a>,
+			working on design systems and platform UI across the developer portal. With a background in
+			product design and front-end development, I combine strategic leadership with hands-on
+			experience.
+		</p>
+	</div>
+	<TokenControls />
 </div>
 <section>
 	<h2>What I do</h2>
@@ -73,8 +74,15 @@
 </section>
 
 <style>
-	div {
+	.hero {
+		align-items: start;
+		display: grid;
+		gap: 2.5rem 3rem;
 		margin-block-start: calc(var(--line-height) * 5);
+
+		@media (width >= 50rem) {
+			grid-template-columns: minmax(0, 1fr) 18rem;
+		}
 	}
 
 	h1 {

@@ -8,7 +8,7 @@
 	.main {
 		display: flex;
 		flex-direction: column;
-		row-gap: calc(var(--line-height) * 2);
+		row-gap: calc(var(--line-height) * 2 * var(--density));
 	}
 
 	.project-body {

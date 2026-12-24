@@ -2,6 +2,7 @@
 name: community.mendix.com
 url: https://community.mendix.com
 date: '2022-08-20'
+role: UI modernization and UX improvements
 tags:
   - Platform
   - Design System

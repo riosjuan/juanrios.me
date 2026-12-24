@@ -2,6 +2,7 @@
 name: svg-grabber
 url: https://svg-grabber.com
 date: '2018-02-05'
+role: Design and development
 tags:
   - Side Project
   - Tooling

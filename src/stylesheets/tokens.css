@@ -64,6 +64,10 @@
 		--border-color-dark: oklch(var(--lch-ink-on-dark) / 0.15);
 		--border-color: light-dark(var(--border-color-light), var(--border-color-dark));
 
+		/* Multipliers set live by TokenControls.svelte */
+		--type-scale: 1;
+		--density: 1;
+
 		/* Font settings */
 		--font-family:
 			'InterVariable', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -71,8 +75,8 @@
 		--font-size: calc(1em + 1vw);
 		--font-size-small: 80%;
 		--font-size-medium: 90%;
-		--font-size-large: 125%;
-		--font-size-x-large: 175%;
+		--font-size-large: calc(125% * var(--type-scale));
+		--font-size-x-large: calc(175% * var(--type-scale));
 
 		/* Font weight */
 		--font-weight: 400;
@@ -98,8 +102,8 @@
 			--font-size: calc(1.25em + 1vw);
 			--font-size-small: 50%;
 			--font-size-medium: 65%;
-			--font-size-large: 105%;
-			--font-size-x-large: 160%;
+			--font-size-large: calc(105% * var(--type-scale));
+			--font-size-x-large: calc(160% * var(--type-scale));
 			--line-height: 1.3em;
 		}
 	}

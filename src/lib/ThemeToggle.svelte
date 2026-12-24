@@ -1,57 +1,20 @@
 <script>
 	import { onMount } from 'svelte';
-	import { applyThemeHue, randomHue, removeClass } from '../utilities';
+	import { removeClass } from '../utilities';
+	import { initTheme, theme, THEME, toggleMode } from './theme.svelte.js';
 	import IconThemeToggle from './IconThemeToggle.svelte';
-
-	const storageKey = 'theme-preference';
-	const THEME = { DARK: 'dark', LIGHT: 'light' };
-
-	let userTheme = $state();
-
-	// Storage can throw when blocked (private mode, disabled site data); theming still works without it.
-	const readStoredTheme = () => {
-		try {
-			return localStorage.getItem(storageKey);
-		} catch {
-			return null;
-		}
-	};
-
-	const storeTheme = (theme) => {
-		try {
-			localStorage.setItem(storageKey, theme);
-		} catch {
-			// Ignore: the preference just won't persist across visits.
-		}
-	};
-
-	$effect(() => {
-		if (userTheme) {
-			document.documentElement.setAttribute('data-theme', userTheme);
-			storeTheme(userTheme);
-		}
-	});
-
-	const themeToggleHandler = () => {
-		userTheme = userTheme === THEME.LIGHT ? THEME.DARK : THEME.LIGHT;
-		applyThemeHue(userTheme, randomHue());
-	};
 
 	onMount(() => {
 		removeClass('js-disabled');
-		userTheme =
-			readStoredTheme() ||
-			(window.matchMedia('(prefers-color-scheme: dark)').matches ? THEME.DARK : THEME.LIGHT);
-
-		applyThemeHue(userTheme, randomHue());
+		initTheme();
 	});
 </script>
 
 <button
 	class="js-disabled"
-	onclick={themeToggleHandler}
+	onclick={toggleMode}
 	aria-label="Dark theme"
-	aria-pressed={userTheme === THEME.DARK}
+	aria-pressed={theme.mode === THEME.DARK}
 >
 	<IconThemeToggle />
 </button>

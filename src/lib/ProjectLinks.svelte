@@ -15,6 +15,7 @@
 <style>
 	div {
 		container-type: inline-size;
+		font-size: var(--font-size-small);
 	}
 
 	ul {
@@ -24,7 +25,6 @@
 		list-style-type: none;
 		padding: 0;
 		row-gap: calc(var(--line-height) / 4);
-		font-size: var(--font-size-small);
 
 		li {
 			display: flex;
@@ -32,7 +32,7 @@
 		}
 	}
 
-	@container (width > 24ch) {
+	@container (width > 30ch) {
 		ul {
 			flex-direction: row;
 

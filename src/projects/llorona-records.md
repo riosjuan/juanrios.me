@@ -2,6 +2,7 @@
 name: lloronarecords.com
 url: https://lloronarecords.com
 date: '2017-05-19'
+role: Visual identity and front-end
 tags:
   - Side Project
   - Product Design

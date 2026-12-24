@@ -2,6 +2,7 @@
 name: Swisscom myCloud
 url: https://www.swisscom.ch/en/residential/additional-services/mycloud.html
 date: '2017-06-27'
+role: Product design and mobile redesign
 tags:
   - Product Design
   - Mobile
