@@ -45,19 +45,31 @@
 	<TokenControls />
 </div>
 <section>
-	<h2>What I do</h2>
-	<p>I work at the intersection of leadership, design, and engineering.</p>
-	<p>Today, my focus is on:</p>
-	<ul>
-		<li>Leading and growing cross-functional teams</li>
-		<li>Owning and evolving design systems and platform UI</li>
-		<li>Ensuring quality, accessibility, and scalability across products</li>
-		<li>Translating strategy into clear roadmaps and shipped outcomes</li>
-	</ul>
-	<p>
-		I still enjoy getting hands-on when it adds value, particularly around UX, front-end
-		architecture, and system-level design decisions.
-	</p>
+	<h2>How I work</h2>
+	<div class="principles">
+		<div>
+			<h3>One-offs stay out of the system.</h3>
+			<p>
+				If only one team needs it, that team should build it and own it. It joins the design system
+				when others need it too.
+			</p>
+		</div>
+		<div>
+			<h3>There’s more than one way to grow.</h3>
+			<p>
+				I’ve worked as a designer, a developer and a manager, so I know a career doesn’t have to
+				follow one path. I help people find theirs, whether that’s going deeper, switching craft or
+				leading.
+			</p>
+		</div>
+		<div>
+			<h3>Design systems don’t limit creativity.</h3>
+			<p>
+				Creativity is in how you solve the problem, not in redrawing the button. A good system
+				settles the small decisions so designers can spend their time on the hard ones.
+			</p>
+		</div>
+	</div>
 </section>
 <section id="work">
 	<h2>Selected Work</h2>
@@ -96,19 +108,18 @@
 		margin-block: 0 var(--line-height);
 	}
 
-	p + p {
-		margin-block-end: 0;
-	}
+	.principles {
+		display: grid;
+		row-gap: calc(var(--line-height) * var(--density));
 
-	ul {
-		font-size: var(--font-size-medium);
-		list-style: disc;
-		padding-inline-start: calc(var(--inline-spacing) * 2);
-		margin-block: var(--line-height);
-		line-height: var(--line-height);
+		h3 {
+			color: var(--text-strong);
+			font-size: calc(var(--font-size-medium) * var(--type-scale));
+			margin-block-end: 0.25rem;
+		}
 
-		li {
-			text-wrap: pretty;
+		p {
+			margin-block-end: 0;
 		}
 	}
 
