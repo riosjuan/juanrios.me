@@ -13,3 +13,6 @@
 # Playwright
 /test-results
 /playwright-report
+
+# Raw case study captures, local only
+/evidence/
